@@ -1,0 +1,64 @@
+﻿@page
+@model Reshare.Areas.Identity.Pages.Account.RegisterModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5" style="max-width: 500px;">
+
+    <h2 class="text-center mb-4">Create Your Account</h2>
+
+    <form method="post">
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Input.FullName" class="form-label">
+                Full Name
+            </label>
+
+            <input asp-for="Input.FullName"
+                   class="form-control"
+                   placeholder="Enter your full name" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Email" class="form-label">
+                Email
+            </label>
+
+            <input asp-for="Input.Email"
+                   class="form-control"
+                   placeholder="Enter your email" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Password" class="form-label">
+                Password
+            </label>
+
+            <input asp-for="Input.Password"
+                   type="password"
+                   class="form-control"
+                   placeholder="Enter your password" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.ConfirmPassword" class="form-label">
+                Confirm Password
+            </label>
+
+            <input asp-for="Input.ConfirmPassword"
+                   type="password"
+                   class="form-control"
+                   placeholder="Confirm your password" />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Register
+        </button>
+
+    </form>
+
+</div>

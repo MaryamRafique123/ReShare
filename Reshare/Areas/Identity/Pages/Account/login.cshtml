@@ -1,0 +1,62 @@
+﻿@page
+@model Reshare.Areas.Identity.Pages.Account.LoginModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5" style="max-width: 500px;">
+
+    <h2 class="text-center mb-4">Login to ReShare</h2>
+
+    <form method="post">
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <div class="mb-3">
+            <label asp-for="Input.Email" class="form-label">
+                Email
+            </label>
+
+            <input asp-for="Input.Email"
+                   class="form-control"
+                   placeholder="Enter your email" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Password" class="form-label">
+                Password
+            </label>
+
+            <input asp-for="Input.Password"
+                   type="password"
+                   class="form-control"
+                   placeholder="Enter your password" />
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="Input.RememberMe"
+                   class="form-check-input" />
+
+            <label asp-for="Input.RememberMe"
+                   class="form-check-label">
+                Remember Me
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">
+            Login
+        </button>
+
+    </form>
+
+    <p class="text-center mt-3">
+        Don't have an account?
+        <a asp-area="Identity" asp-page="/Account/Register">
+            Register here
+        </a>
+    </p>
+
+</div>

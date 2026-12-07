@@ -1,0 +1,7 @@
+.vs/
+bin/
+obj/
+Publish/
+appsettings.Development.json
+*.user
+*.suo

@@ -1,0 +1,212 @@
+﻿@model ReShare.Models.Donation
+
+@{
+    ViewData["Title"] = "Donor Dashboard";
+}
+
+@section Styles {
+    <style>
+        .donation-form-card {
+            border-radius: 12px;
+        }
+
+        .donor-heading {
+            color: #198754;
+        }
+    </style>
+}
+
+<div class="container mt-4">
+
+    <h2 class="donor-heading">Welcome, Donor!</h2>
+
+    <p>Share your unused items with people who need them.</p>
+
+    <h4 class="mt-4">Add Donation</h4>
+
+    <div class="card p-4 donation-form-card">
+
+        <!-- AJAX Donation Form -->
+        <form id="donationForm"
+              method="post"
+              asp-controller="Donor"
+              asp-action="AddDonation">
+
+            @Html.AntiForgeryToken()
+
+            <div id="message" class="mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label">Item Name</label>
+                <input asp-for="Title" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Category" class="form-label">Category</label>
+
+                <select asp-for="Category" class="form-select" required>
+                    <option value="">Select Category</option>
+                    <option value="Clothes">Clothes</option>
+                    <option value="Books">Books</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Electronics">Electronics</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">
+                    Description
+                </label>
+
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="3"
+                          required
+                          maxlength="1000"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Condition" class="form-label">Condition</label>
+
+                <select asp-for="Condition" class="form-select" required>
+                    <option value="">Select Condition</option>
+                    <option value="New">New</option>
+                    <option value="Good">Good</option>
+                    <option value="Used">Used</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Location" class="form-label">
+                    Pickup Location
+                </label>
+
+                <input asp-for="Location" class="form-control" required />
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-success">
+                Submit Donation
+            </button>
+
+        </form>
+    </div>
+
+    <h4 class="mt-4">My Donations</h4>
+
+    <table class="table table-bordered mt-3">
+
+        <tr class="table-success">
+            <th>Item</th>
+            <th>Category</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>Books</td>
+            <td>Education</td>
+            <td>Pending</td>
+        </tr>
+
+        <tr>
+            <td>Clothes</td>
+            <td>Clothing</td>
+            <td>Approved</td>
+        </tr>
+
+    </table>
+
+    <a asp-controller="Recipient"
+       asp-action="Index"
+       class="btn btn-outline-success">
+        View Recipient Page
+    </a>
+
+</div>
+
+@section Scripts {
+    <script>
+        const form = document.getElementById("donationForm");
+        const message = document.getElementById("message");
+        const submitBtn = document.getElementById("submitBtn");
+
+        form.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const formData = new FormData(form);
+
+            message.innerHTML = "";
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Submitting...";
+
+            try {
+
+                const response = await fetch(form.action, {
+
+                    method: "POST",
+
+                    body: formData,
+
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest"
+                    }
+
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+
+                    let errors = "";
+
+                    if (result.errors) {
+
+                        for (const key in result.errors) {
+
+                            result.errors[key].forEach(function (error) {
+                                errors += error + "<br>";
+                            });
+
+                        }
+
+                    } else {
+                        errors = "Something went wrong. Please try again.";
+                    }
+
+                    message.innerHTML =
+                        '<div class="alert alert-danger">' + errors + '</div>';
+
+                    return;
+                }
+
+                if (result.success) {
+
+                    message.innerHTML =
+                        '<div class="alert alert-success">Donation submitted successfully!</div>';
+
+                    window.location.href = result.redirectUrl;
+
+                }
+
+            }
+
+            catch (error) {
+
+                message.innerHTML =
+                    '<div class="alert alert-danger">Server error. Please try again.</div>';
+
+                console.error(error);
+
+            }
+
+            finally {
+
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Submit Donation";
+
+            }
+
+        });
+    </script>
+}
