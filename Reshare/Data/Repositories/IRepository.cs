@@ -1,5 +1,4 @@
-﻿
-namespace Reshare.Data.Repositories
+﻿namespace Reshare.Data.Repositories
 {
     public interface IRepository<T> where T : class
     {
